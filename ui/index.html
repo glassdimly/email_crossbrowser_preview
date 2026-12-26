@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Email Review</title>
+<style>
+:root {
+  --bg: #f6f5f2; --surface: #ffffff; --ink: #1c1b19; --muted: #6b6860; --line: #dedbd3;
+  --accent: #2f5bd3; --ok: #2e7d4f; --warn: #a86400; --bad: #b3261e;
+  --real: #2e7d4f; --engine: #2f5bd3; --sim: #a86400;
+  --gap: 1rem; --radius: 6px; --thumb-w: 220px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #161614; --surface: #1f1f1c; --ink: #ecebe6; --muted: #a29f96; --line: #34332f;
+    --accent: #7d9cf0; --ok: #6cc08b; --warn: #e0a54a; --bad: #f08a80;
+    --real: #6cc08b; --engine: #7d9cf0; --sim: #e0a54a; color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 system-ui, sans-serif; }
+a { color: var(--accent); }
+header.top { display: flex; gap: var(--gap); align-items: baseline; padding: var(--gap) 1rem; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+header.top h1 { font-size: 1.1rem; margin: 0; }
+header.top .sub { color: var(--muted); font-size: .85rem; }
+main { padding: var(--gap) 1rem 4rem; max-width: 1600px; margin: 0 auto; }
+.muted { color: var(--muted); }
+.badge { display: inline-block; font-size: .7rem; padding: .1rem .4rem; border-radius: 99px; border: 1px solid currentColor; white-space: nowrap; }
+.badge--real-client { color: var(--real); } .badge--browser-engine { color: var(--engine); } .badge--simulated { color: var(--sim); }
+.badge--wip { color: var(--warn); } .badge--dark { color: var(--ink); background: var(--line); border-color: var(--line); }
+.badge--bad { color: var(--bad); }
+
+/* email list */
+.emails { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem; }
+.emails a { display: flex; gap: var(--gap); padding: .75rem 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; color: inherit; flex-wrap: wrap; }
+.emails a:hover { border-color: var(--accent); }
+
+/* filters */
+.filters { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin: 0 0 var(--gap); align-items: center; }
+.filters fieldset { border: 0; padding: 0; margin: 0; display: flex; gap: .35rem; flex-wrap: wrap; align-items: center; }
+.filters legend { float: left; margin-right: .35rem; color: var(--muted); font-size: .8rem; }
+.chip { font: inherit; font-size: .8rem; padding: .3rem .65rem; min-height: 2rem; border-radius: 99px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+/* gallery */
+.provider { margin: 0 0 2rem; }
+.provider h2 { font-size: 1rem; margin: 0 0 .5rem; display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--thumb-w)), 1fr)); gap: var(--gap); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; cursor: pointer; padding: 0; font: inherit; color: inherit; text-align: left; }
+.card:hover, .card:focus-visible { border-color: var(--accent); outline: none; }
+.card__img { aspect-ratio: 3 / 4; background: var(--line); overflow: hidden; }
+.card__img img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.card__fail { aspect-ratio: 3 / 4; display: grid; place-items: center; padding: 1rem; color: var(--bad); font-size: .8rem; text-align: center; overflow: hidden; }
+.card__meta { padding: .5rem .6rem; display: flex; flex-direction: column; gap: .3rem; }
+.card__name { font-size: .85rem; font-weight: 600; line-height: 1.25; }
+.card__badges { display: flex; gap: .3rem; flex-wrap: wrap; }
+
+/* detail */
+.detail { position: fixed; inset: 0; background: var(--bg); display: grid; grid-template-rows: auto 1fr; z-index: 10; }
+.detail[hidden] { display: none; }
+.detail__bar { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; padding: .6rem 1rem; border-bottom: 1px solid var(--line); background: var(--surface); }
+.detail__bar h2 { font-size: 1rem; margin: 0; flex: 1 1 16rem; }
+.detail__bar select, .detail__bar button { font: inherit; font-size: .85rem; min-height: 2.25rem; padding: .25rem .6rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); color: var(--ink); }
+.detail__body { overflow: auto; padding: 1rem; display: grid; gap: 1rem; grid-template-columns: repeat(var(--cols, 1), minmax(0, 1fr)); align-items: start; }
+.pane { display: flex; flex-direction: column; gap: .5rem; min-width: 0; }
+.pane__head { font-size: .85rem; display: flex; gap: .4rem; flex-wrap: wrap; align-items: center; }
+.pane img { width: 100%; height: auto; border: 1px solid var(--line); background: #fff; }
+.pane img.zoom { width: auto; max-width: none; }
+.pane iframe { width: var(--frame-w, 600px); max-width: 100%; height: 80vh; border: 1px solid var(--line); background: #fff; }
+.notes { font: .75rem/1.4 ui-monospace, monospace; white-space: pre-wrap; word-break: break-all; color: var(--muted); max-height: 12rem; overflow: auto; }
+.empty { padding: 2rem; border: 1px dashed var(--line); border-radius: var(--radius); color: var(--muted); }
+code { font-size: .85em; }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1><a href="#/" style="color:inherit;text-decoration:none">Email Review</a></h1>
+  <span class="sub" id="crumb"></span>
+</header>
+<main id="app"><p class="muted">Loading…</p></main>
+
+<section class="detail" id="detail" hidden aria-modal="true" role="dialog" aria-labelledby="detail-title">
+  <div class="detail__bar">
+    <button type="button" id="d-close" aria-label="Close (Esc)">✕ Close</button>
+    <button type="button" id="d-prev" aria-label="Previous (←)">←</button>
+    <button type="button" id="d-next" aria-label="Next (→)">→</button>
+    <h2 id="detail-title"></h2>
+    <label>View
+      <select id="d-mode">
+        <option value="shot">Screenshot</option>
+        <option value="zoom">Screenshot 100%</option>
+        <option value="live">Live HTML</option>
+      </select>
+    </label>
+    <label>Compare with <select id="d-compare"><option value="">—</option></select></label>
+    <label id="d-width-wrap" hidden>Width
+      <select id="d-width"><option>375</option><option selected>600</option><option>1024</option></select>
+    </label>
+  </div>
+  <div class="detail__body" id="d-body"></div>
+</section>
+
+<script>
+const $ = (s, el = document) => el.querySelector(s)
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c])
+const app = $("#app"), detail = $("#detail")
+const FIDELITY = { "real-client": "real client", "browser-engine": "browser engine", simulated: "simulated" }
+const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v) } catch { return null } }
+
+let state = { email: null, captures: [], shots: [], filters: { provider: "all", theme: "all" }, index: -1 }
+
+async function api(path) {
+  const r = await fetch(path)
+  if (!r.ok) throw new Error(`${r.status} ${path}`)
+  return r.json()
+}
+
+async function route() {
+  const [, view, id, , provider, client] = location.hash.split("/")
+  if (view === "email" && id) {
+    if (!state.email || state.email.id !== id) await loadEmail(id)
+    if (provider && client) openDetail(state.shots.findIndex((s) => s.provider === provider && s.clientId === decodeURIComponent(client)))
+    else closeDetail(false)
+  } else {
+    closeDetail(false)
+    await renderList()
+  }
+}
+
+async function renderList() {
+  $("#crumb").textContent = ""
+  const emails = await api("/api/emails")
+  if (!emails.length) {
+    app.innerHTML = `<div class="empty">No emails yet. Add one:<br><code>email-crossbrowser-preview add email.html --subject "Hello"</code></div>`
+    return
+  }
+  app.innerHTML = `<ul class="emails">${emails.map((e) => `
+    <li><a href="#/email/${e.id}">
+      <strong>${esc(e.name)}</strong>
+      <span class="muted">${esc(e.subject)}</span>
+      <span class="muted">${(e.bytes / 1024).toFixed(1)} KB${e.bytes > 102 * 1024 ? ' <span class="badge badge--bad">Gmail clips &gt;102 KB</span>' : ""}</span>
+      <span class="muted">${esc(e.source ?? "")}</span>
+      <code class="muted">${e.id}</code>
+    </a></li>`).join("")}</ul>`
+}
+
+async function loadEmail(id) {
+  const { meta, captures } = await api(`/api/emails/${id}`)
+  state.email = meta
+  state.captures = captures
+  state.shots = captures.flatMap((c) => c.shots.map((s) => ({ ...s, provider: c.provider, providerLabel: c.providerLabel, providerStatus: c.providerStatus })))
+  state.filters = JSON.parse(store("er-filters") || '{"provider":"all","theme":"all"}')
+  renderGallery()
+}
+
+function visible() {
+  const f = state.filters
+  return state.shots.filter((s) => (f.provider === "all" || s.provider === f.provider) && (f.theme === "all" || s.theme === f.theme))
+}
+
+function chips(name, values) {
+  return `<fieldset><legend>${name}</legend>${values.map(([v, label]) =>
+    `<button type="button" class="chip" data-filter="${name}" data-value="${esc(v)}" aria-pressed="${state.filters[name] === v}">${esc(label)}</button>`).join("")}</fieldset>`
+}
+
+function renderGallery() {
+  const e = state.email
+  $("#crumb").innerHTML = `${esc(e.name)} · <span class="muted">${esc(e.subject)}</span> · ${(e.bytes / 1024).toFixed(1)} KB`
+  if (!state.captures.length) {
+    app.innerHTML = `<div class="empty">No screenshots yet. Capture some:<br>
+      <code>email-crossbrowser-preview capture ${e.id} --provider local</code><br>
+      <code>email-crossbrowser-preview capture ${e.id} --provider mailgun-inspect --yes</code><br>
+      <code>email-crossbrowser-preview import ${e.id} --service emailqa --dir ./downloads</code></div>`
+    return
+  }
+  const shown = new Set(visible())
+  const sections = state.captures.map((c) => {
+    const shots = state.shots.filter((s) => s.provider === c.provider && shown.has(s))
+    if (!shots.length) return ""
+    return `<section class="provider">
+      <h2>${esc(c.providerLabel)}
+        ${c.providerStatus === "wip" ? '<span class="badge badge--wip">adapter WIP</span>' : ""}
+        <span class="muted" style="font-weight:400;font-size:.8rem">${new Date(c.capturedAt).toLocaleString()}${c.remoteId ? ` · ${esc(c.remoteId)}` : ""}</span>
+      </h2>
+      <div class="grid">${shots.map(card).join("")}</div>
+      ${c.notes?.length ? `<details><summary class="muted">Provider notes</summary><div class="notes">${esc(c.notes.join("\n\n"))}</div></details>` : ""}
+    </section>`
+  }).join("")
+  app.innerHTML = `<div class="filters">
+      ${chips("provider", [["all", "All"], ...state.captures.map((c) => [c.provider, c.providerLabel])])}
+      ${chips("theme", [["all", "All"], ["light", "Light"], ["dark", "Dark"]])}
+    </div>${sections || '<div class="empty">Nothing matches these filters.</div>'}`
+}
+
+function card(s) {
+  const i = state.shots.indexOf(s)
+  const img = s.status === "ok"
+    ? `<div class="card__img"><img loading="lazy" alt="" src="/shots/${state.email.id}/${s.provider}/${encodeURIComponent(s.image)}"></div>`
+    : `<div class="card__fail">Failed<br>${esc(s.error)}</div>`
+  return `<button type="button" class="card" data-index="${i}">${img}
+    <span class="card__meta"><span class="card__name">${esc(s.clientName)}</span>
+      <span class="card__badges">
+        <span class="badge badge--${s.fidelity}">${FIDELITY[s.fidelity]}</span>
+        ${s.theme === "dark" ? '<span class="badge badge--dark">dark</span>' : ""}
+      </span></span></button>`
+}
+
+app.addEventListener("click", (ev) => {
+  const chip = ev.target.closest("[data-filter]")
+  if (chip) {
+    state.filters[chip.dataset.filter] = chip.dataset.value
+    store("er-filters", JSON.stringify(state.filters))
+    renderGallery()
+    return
+  }
+  const c = ev.target.closest(".card")
+  if (c) {
+    const s = state.shots[Number(c.dataset.index)]
+    location.hash = `#/email/${state.email.id}/shot/${s.provider}/${encodeURIComponent(s.clientId)}`
+  }
+})
+
+/* ── detail view ─────────────────────────────────────────── */
+
+function openDetail(i) {
+  if (i < 0) return
+  state.index = i
+  const s = state.shots[i]
+  $("#detail-title").innerHTML = `${esc(s.clientName)} <span class="badge badge--${s.fidelity}">${FIDELITY[s.fidelity]}</span> <span class="muted" style="font-weight:400">${esc(s.providerLabel)}</span>`
+  const cmp = $("#d-compare"), prev = cmp.value
+  cmp.innerHTML = `<option value="">—</option>` + state.shots.map((o, j) => j === i || o.status !== "ok" ? "" :
+    `<option value="${j}">${esc(o.providerLabel)} · ${esc(o.clientName)}</option>`).join("")
+  if ([...cmp.options].some((o) => o.value === prev)) cmp.value = prev
+  detail.hidden = false
+  document.body.style.overflow = "hidden"
+  renderDetail()
+  $("#d-close").focus({ preventScroll: true })
+}
+
+function pane(s, mode) {
+  const head = `<div class="pane__head"><strong>${esc(s.clientName)}</strong><span class="badge badge--${s.fidelity}">${FIDELITY[s.fidelity]}</span><span class="muted">${esc(s.providerLabel)}</span></div>`
+  if (s.status !== "ok") return `<div class="pane">${head}<div class="empty">Failed: ${esc(s.error)}</div></div>`
+  const src = `/shots/${state.email.id}/${s.provider}/${encodeURIComponent(s.image)}`
+  return `<div class="pane">${head}<a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="Screenshot: ${esc(s.clientName)}" class="${mode === "zoom" ? "zoom" : ""}"></a></div>`
+}
+
+function renderDetail() {
+  const mode = $("#d-mode").value
+  const s = state.shots[state.index]
+  const other = $("#d-compare").value === "" ? null : state.shots[Number($("#d-compare").value)]
+  $("#d-width-wrap").hidden = mode !== "live"
+  const body = $("#d-body")
+  const live = `<div class="pane"><div class="pane__head"><strong>Live HTML</strong><span class="muted">your browser, not an email client</span></div>
+    <iframe sandbox="allow-same-origin allow-popups" src="/api/emails/${state.email.id}/html" title="Live email HTML" style="--frame-w:${$("#d-width").value}px"></iframe></div>`
+  const panes = [mode === "live" ? live : pane(s, mode)]
+  if (other) panes.push(pane(other, mode === "live" ? "shot" : mode))
+  body.style.setProperty("--cols", panes.length)
+  body.innerHTML = panes.join("")
+}
+
+function closeDetail(updateHash = true) {
+  if (detail.hidden) return
+  detail.hidden = true
+  document.body.style.overflow = ""
+  if (updateHash && state.email) history.replaceState(null, "", `#/email/${state.email.id}`)
+}
+
+function step(d) {
+  const vis = visible()
+  if (!vis.length) return
+  const pos = vis.indexOf(state.shots[state.index])
+  const next = vis[(pos + d + vis.length) % vis.length]
+  location.hash = `#/email/${state.email.id}/shot/${next.provider}/${encodeURIComponent(next.clientId)}`
+}
+
+$("#d-close").onclick = () => closeDetail()
+$("#d-prev").onclick = () => step(-1)
+$("#d-next").onclick = () => step(1)
+$("#d-mode").onchange = $("#d-compare").onchange = $("#d-width").onchange = renderDetail
+document.addEventListener("keydown", (e) => {
+  if (detail.hidden || e.target.matches("select")) return
+  if (e.key === "Escape") closeDetail()
+  if (e.key === "ArrowRight") step(1)
+  if (e.key === "ArrowLeft") step(-1)
+})
+
+window.addEventListener("hashchange", () => route().catch(showError))
+route().catch(showError)
+function showError(e) { app.innerHTML = `<div class="empty">Error: ${esc(e.message)}</div>` }
+</script>
+</body>
+</html>

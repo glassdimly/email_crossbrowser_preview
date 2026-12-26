@@ -1,0 +1,45 @@
+{
+  "name": "email-crossbrowser-preview",
+  "version": "0.1.0",
+  "description": "Preview HTML emails across email clients before they go out: local browser-engine captures, experimental simulated clients with a contrast report, real-client screenshots from paid preview APIs, and a gallery to compare them.",
+  "type": "module",
+  "license": "MIT",
+  "author": "glassdimly",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/glassdimly/email_crossbrowser_preview.git"
+  },
+  "homepage": "https://github.com/glassdimly/email_crossbrowser_preview",
+  "keywords": [
+    "email",
+    "html-email",
+    "email-testing",
+    "dark-mode",
+    "outlook",
+    "gmail",
+    "screenshots",
+    "playwright"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "bin": {
+    "email-crossbrowser-preview": "./src/cli.ts",
+    "email-review": "./src/cli.ts"
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "cli": "node --no-warnings=ExperimentalWarning src/cli.ts",
+    "typecheck": "tsc --noEmit",
+    "docs": "node --no-warnings=ExperimentalWarning scripts/tactics-doc.ts"
+  },
+  "dependencies": {
+    "playwright-core": "^1.58.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "_doc": "What each trap is expected to do per client family. Used to score local simulations against real-client screenshots. 'breaks' = visibly different from the intended design.",
+  "dark-mode-inversion": { "subject": "Trap: dark-mode inversion", "breaks": ["gmail-app-dark", "outlook-com-dark", "outlook-app-dark", "apple-mail-dark"], "watch": "text colour and the white box in dark mode" },
+  "outlook-max-width":   { "subject": "Trap: max-width layout",   "breaks": ["outlook-windows-classic"], "watch": "column width" },
+  "style-block-only":    { "subject": "Trap: styles only in a style block", "breaks": ["gmail-app-non-gmail-account"], "watch": "all styling" },
+  "background-image":    { "subject": "Trap: CSS background image", "breaks": ["outlook-windows-classic"], "watch": "photo vs flat colour" },
+  "button-padding":      { "subject": "Trap: padded rounded link button", "breaks": ["outlook-windows-classic"], "watch": "button padding, rounding, shadow" },
+  "web-font":            { "subject": "Trap: web font", "breaks": ["gmail", "outlook-windows-classic", "outlook-com"], "watch": "heading typeface" },
+  "flex-columns":        { "subject": "Trap: flexbox columns", "breaks": ["outlook-windows-classic"], "watch": "two side-by-side columns" }
+}

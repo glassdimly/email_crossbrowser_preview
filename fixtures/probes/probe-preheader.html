@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Probe: preheader hiding</title>
+<style>
+.ph-hide { display:none !important; }
+</style>
+</head>
+<body style="margin:0;padding:0;background-color:#ffffff;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;"><tr><td align="center">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;border-collapse:collapse;">
+<tr><td colspan="3" style="padding:10px 8px;font-family:Arial,Helvetica,sans-serif;font-size:16px;color:#111111;"><b>Preheader probe</b><br><span style="font-size:12px;">Right column must be solid GREEN. Any red or LEAK = that hiding method shows its text.</span></td></tr>
+<tr><td width="12" bgcolor="#0000ff" style="width:12px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>P01</b> display:none</td>
+<td width="45%" bgcolor="#10a010" style="background-color:#10a010;padding:0;height:28px;"><div style="display:none;background-color:#d01010;color:#d01010;font-family:Arial,sans-serif;font-size:14px;">LEAK LEAK LEAK</div></td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="12" bgcolor="#0000ff" style="width:12px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>P02</b> display:none + mso-hide:all</td>
+<td width="45%" bgcolor="#10a010" style="background-color:#10a010;padding:0;height:28px;"><div style="display:none;mso-hide:all;background-color:#d01010;color:#d01010;font-family:Arial,sans-serif;font-size:14px;">LEAK LEAK LEAK</div></td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="12" bgcolor="#0000ff" style="width:12px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>P03</b> max-height:0 + overflow:hidden</td>
+<td width="45%" bgcolor="#10a010" style="background-color:#10a010;padding:0;height:28px;"><div style="max-height:0;overflow:hidden;background-color:#d01010;color:#d01010;font-family:Arial,sans-serif;font-size:14px;">LEAK LEAK LEAK</div></td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="12" bgcolor="#0000ff" style="width:12px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>P04</b> display:none + max-height:0 + overflow:hidden + mso-hide:all</td>
+<td width="45%" bgcolor="#10a010" style="background-color:#10a010;padding:0;height:28px;"><div style="display:none;max-height:0;overflow:hidden;mso-hide:all;background-color:#d01010;color:#d01010;font-family:Arial,sans-serif;font-size:14px;">LEAK LEAK LEAK</div></td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="12" bgcolor="#0000ff" style="width:12px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>P05</b> standard full set (display, size 1px, max 0, opacity 0, mso-hide)</td>
+<td width="45%" bgcolor="#10a010" style="background-color:#10a010;padding:0;height:28px;"><div style="display:none;font-size:1px;line-height:1px;max-height:0px;max-width:0px;opacity:0;overflow:hidden;mso-hide:all;background-color:#d01010;color:#d01010;font-family:Arial,sans-serif;font-size:14px;">LEAK LEAK LEAK</div></td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="12" bgcolor="#0000ff" style="width:12px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>P06</b> visibility:hidden + max-height:0 + overflow + mso-hide</td>
+<td width="45%" bgcolor="#10a010" style="background-color:#10a010;padding:0;height:28px;"><div style="visibility:hidden;max-height:0;overflow:hidden;mso-hide:all;background-color:#d01010;color:#d01010;font-family:Arial,sans-serif;font-size:14px;">LEAK LEAK LEAK</div></td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="12" bgcolor="#0000ff" style="width:12px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>P07</b> font-size:0 + line-height:0 + max-height:0 + overflow + mso-hide</td>
+<td width="45%" bgcolor="#10a010" style="background-color:#10a010;padding:0;height:28px;"><div style="font-size:0 !important;line-height:0;max-height:0;overflow:hidden;mso-hide:all;background-color:#d01010;color:#d01010;font-family:Arial,sans-serif;font-size:14px;">LEAK LEAK LEAK</div></td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="12" bgcolor="#0000ff" style="width:12px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>P08</b> &lt;span> display:none + mso-hide:all</td>
+<td width="45%" bgcolor="#10a010" style="background-color:#10a010;padding:0;height:28px;"><span style="display:none;mso-hide:all;background-color:#d01010;color:#d01010;font-family:Arial,sans-serif;font-size:14px;">LEAK LEAK LEAK</span></td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="12" bgcolor="#0000ff" style="width:12px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>P09</b> &lt;style> class display:none (head, before any scheme query)</td>
+<td width="45%" bgcolor="#10a010" style="background-color:#10a010;padding:0;height:28px;"><div class="ph-hide" style="background-color:#d01010;color:#d01010;font-family:Arial,sans-serif;font-size:14px;">LEAK LEAK LEAK</div></td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="12" bgcolor="#0000ff" style="width:12px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>P10</b> !mso conditional + display:none</td>
+<td width="45%" bgcolor="#10a010" style="background-color:#10a010;padding:0;height:28px;"><!--[if !mso]><!--><div style="display:none;background-color:#d01010;color:#d01010;font-family:Arial,sans-serif;font-size:14px;">LEAK LEAK LEAK</div><!--<![endif]--></td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="12" bgcolor="#0000ff" style="width:12px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>P11</b> &lt;table> display:none + mso-hide:all</td>
+<td width="45%" bgcolor="#10a010" style="background-color:#10a010;padding:0;height:28px;"><table role="presentation" style="display:none;mso-hide:all;"><tr><td style="background-color:#d01010;color:#d01010;">LEAK LEAK LEAK</td></tr></table></td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="12" bgcolor="#0000ff" style="width:12px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>P12</b> width:0;height:0;overflow:hidden;font-size:0 + mso-hide</td>
+<td width="45%" bgcolor="#10a010" style="background-color:#10a010;padding:0;height:28px;"><div style="width:0;height:0;overflow:hidden;font-size:0;mso-hide:all;background-color:#d01010;color:#d01010;font-family:Arial,sans-serif;font-size:14px;">LEAK LEAK LEAK</div></td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+</table>
+</td></tr></table>
+</body>
+</html>

@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en" style="color-scheme:light dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<title>Probe v2: features (lightdark)</title>
+<style>
+
+.p2-hide { display:none !important; }
+@media (max-width:600px) { .p2-narrow { background-color:#10a010 !important; } }
+@media (min-width:601px) { .p2-wide { background-color:#10a010 !important; } }
+#p2id { background-color:#10a010 !important; }
+.p2-a .p2-b { background-color:#10a010 !important; }
+.p2-ca > .p2-cb { background-color:#10a010 !important; }
+.p2-sa + .p2-sb { background-color:#10a010 !important; }
+.p2-fc:first-child { background-color:#10a010 !important; }
+.p2-nth:nth-child(1) { background-color:#10a010 !important; }
+.p2-before::before { content:""; display:block; height:28px; background-color:#10a010; }
+td.p2-el { background-color:#10a010 !important; }
+.P2-UP { background-color:#10a010 !important; }
+.p2-noimp { background-color:#10a010; }
+
+body { margin:0; padding:0; }
+.p-cls { background-color:#10a010 !important; }
+.p-second { background-color:#10a010 !important; }
+[class~="p-attr"] { background-color:#10a010 !important; }
+.p-not:not(.nope) { background-color:#10a010 !important; }
+@media screen { .p-screen { background-color:#10a010 !important; } }
+@media (min-width:1px) { .p-minw { background-color:#10a010 !important; } }
+@media (prefers-color-scheme: dark) { .p-dark { background-color:#10a010 !important; } }
+@media (prefers-color-scheme: light) { .p-light { background-color:#10a010 !important; } }
+@media (prefers-color-scheme: light), (prefers-color-scheme: dark) { .p-gate { background-color:#10a010 !important; } }
+@supports (display:block) { .p-supports { background-color:#10a010 !important; } }
+.p-var { --pg:#10a010; background-color:var(--pg) !important; }
+.p-hide { display:none !important; }
+u + .body .p-gmail { background-color:#10a010 !important; }
+[class~="x_p-olc"] { background-color:#10a010 !important; }
+[data-ogsb] .p-ogsb, [data-ogsb].p-ogsb { background-color:#10a010 !important; }
+:root .p-root { background-color:#10a010 !important; }
+
+</style>
+</head>
+<body class="body" style="margin:0;padding:0;background-color:#ffffff;">
+<style>.p-body-style { background-color:#10a010 !important; }</style>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;"><tr><td align="center">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;border-collapse:collapse;">
+<tr><td colspan="3" style="padding:10px 8px;font-family:Arial,Helvetica,sans-serif;font-size:16px;color:#111111;background-color:#ffffff;"><b>Feature probe v2 · scheme: lightdark</b><br><span style="font-size:12px;">Blue = row marker. Right column: GREEN = applied, RED = dropped. 83 rows.</span></td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>F01</b> control: hex background</td>
+<td width="45%"  style="background-color:#d01010;background-color:#10a010;height:28px;">&nbsp;</td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>F02</b> hsl() background</td>
+<td width="45%"  style="background-color:#d01010;background-color:hsl(120,82%,35%);height:28px;">&nbsp;</td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>F03</b> hsla() background</td>
+<td width="45%"  style="background-color:#d01010;background-color:hsla(120,82%,35%,1);height:28px;">&nbsp;</td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>F04</b> rgb(r,g,b) background</td>
+<td width="45%"  style="background-color:#d01010;background-color:rgb(16,160,16);height:28px;">&nbsp;</td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>F05</b> rgb(r g b) space syntax</td>
+<td width="45%"  style="background-color:#d01010;background-color:rgb(16 160 16);height:28px;">&nbsp;</td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>F06</b> 8-digit hex #rrggbbaa</td>
+<td width="45%"  style="background-color:#d01010;background-color:#10a010ff;height:28px;">&nbsp;</td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>F07</b> named colour (green)</td>
+<td width="45%"  style="background-color:#d01010;background-color:green;height:28px;">&nbsp;</td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>F08</b> oklch()</td>
+<td width="45%"  style="background-color:#d01010;background-color:oklch(0.6 0.18 142);height:28px;">&nbsp;</td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>F09</b> var(--x, fallback) inline</td>
+<td width="45%"  style="background-color:#d01010;background-color:var(--nope,#10a010);height:28px;">&nbsp;</td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>F10</b> color-mix()</td>
+<td width="45%"  style="background-color:#d01010;background-color:color-mix(in srgb, #10a010 100%, white);height:28px;">&nbsp;</td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>F11</b> background shorthand, hsl()</td>
+<td width="45%"  style="background-color:#d01010;background:hsl(120,82%,35%);height:28px;">&nbsp;</td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>F12</b> bgcolor attribute only</td>
+<td width="45%" bgcolor="#10a010">&nbsp;</td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>F13</b> linear-gradient, one colour</td>
+<td width="45%"  style="background-color:#d01010;background-image:linear-gradient(#10a010,#10a010);height:28px;">&nbsp;</td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>F14</b> repeating stripes (green/dark green)</td>
+<td width="45%"  style="background-color:#d01010;background-image:repeating-linear-gradient(90deg,#10a010 0,#10a010 6px,#0a600a 6px,#0a600a 12px);height:28px;">&nbsp;</td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>F15</b> two-colour linear-gradient</td>
+<td width="45%"  style="background-color:#d01010;background-image:linear-gradient(90deg,#10a010,#0a600a);height:28px;">&nbsp;</td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>F16</b> data: URI background image (green)</td>
+<td width="45%"  style="background-color:#d01010;background-image:url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%222%22 height=%222%22><rect width=%222%22 height=%222%22 fill=%22%2310a010%22/></svg>');height:28px;">&nbsp;</td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>F17</b> border-top hex</td>
+<td width="45%"  style="background-color:#d01010;padding:0;height:28px;"><div style="border-top:28px solid #10a010;font-size:0;line-height:0;">&nbsp;</div></td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>F18</b> border-top hsl()</td>
+<td width="45%"  style="background-color:#d01010;padding:0;height:28px;"><div style="border-top:28px solid hsl(120,82%,35%);font-size:0;line-height:0;">&nbsp;</div></td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>F19</b> hsl border, then border-color hex</td>
+<td width="45%"  style="background-color:#d01010;padding:0;height:28px;"><div style="border-top:28px solid hsl(0,80%,40%);border-top-color:#10a010;font-size:0;line-height:0;">&nbsp;</div></td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>F20</b> border-top on &lt;a></td>
+<td width="45%"  style="background-color:#d01010;padding:0;height:28px;"><a href="https://example.com/" style="display:block;border-top:28px solid #10a010;font-size:0;line-height:0;text-decoration:none;">&nbsp;</a></td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>F21</b> padding on &lt;a> with green fill</td>
+<td width="45%"  style="background-color:#d01010;padding:0;height:28px;"><a href="https://example.com/" style="display:block;padding:8px 0;background-color:#10a010;color:#10a010;text-decoration:none;font-size:12px;">link</a></td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>F22</b> text colour hsl() (blocks green?)</td>
+<td width="45%" style="background-color:#ffffff;color:#d01010;font-size:22px;font-weight:bold;"><span style="color:hsl(120,82%,35%);">████████</span></td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>F23</b> -webkit-text-fill-color over red</td>
+<td width="45%" style="background-color:#ffffff;font-size:22px;font-weight:bold;"><span style="color:#d01010;-webkit-text-fill-color:#10a010;">████████</span></td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>F24</b> shadow ink: alpha-0 text + text-shadow (blank = no)</td>
+<td width="45%" style="background-color:#ffffff;font-size:22px;font-weight:bold;"><span style="color:rgba(0,0,0,0);text-shadow:0 0 0 #10a010;">████████</span></td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>F25</b> mix-blend-mode difference (pink = no)</td>
+<td width="45%" style="background-color:#ffffff;font-size:22px;font-weight:bold;"><span style="color:#ef5fef;mix-blend-mode:difference;">████████</span></td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>F26</b> &lt;style> class rule</td>
+<td width="45%" class="p-cls" style="background-color:#d01010;height:28px;">&nbsp;</td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>F27</b> second class only (class="zz p-second")</td>
+<td width="45%" class="zz p-second" style="background-color:#d01010;height:28px;">&nbsp;</td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>F28</b> attribute selector [class~=p-attr]</td>
+<td width="45%" class="p-attr" style="background-color:#d01010;height:28px;">&nbsp;</td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>F29</b> :not() selector</td>
+<td width="45%" class="p-not" style="background-color:#d01010;height:28px;">&nbsp;</td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>F30</b> @media screen</td>
+<td width="45%" class="p-screen" style="background-color:#d01010;height:28px;">&nbsp;</td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>F31</b> @media (min-width:1px)</td>
+<td width="45%" class="p-minw" style="background-color:#d01010;height:28px;">&nbsp;</td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>F32</b> @media (prefers-color-scheme: dark): green in DARK only</td>
+<td width="45%" class="p-dark" style="background-color:#d01010;height:28px;">&nbsp;</td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>F33</b> @media (prefers-color-scheme: light)</td>
+<td width="45%" class="p-light" style="background-color:#d01010;height:28px;">&nbsp;</td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>F34</b> @media (light),(dark) gate (Mac/Apple)</td>
+<td width="45%" class="p-gate" style="background-color:#d01010;height:28px;">&nbsp;</td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>F35</b> @supports (display:block)</td>
+<td width="45%" class="p-supports" style="background-color:#d01010;height:28px;">&nbsp;</td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>F36</b> CSS variable in &lt;style></td>
+<td width="45%" class="p-var" style="background-color:#d01010;height:28px;">&nbsp;</td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>F37</b> second &lt;style> block in &lt;body></td>
+<td width="45%" class="p-body-style" style="background-color:#d01010;height:28px;">&nbsp;</td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>F38</b> display:none hides a red layer</td>
+<td width="45%" style="background-color:#10a010;padding:0;"><div class="p-hide" style="background-color:#d01010;height:28px;font-size:0;line-height:0;">&nbsp;</div></td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>F39</b> u + .body (green = Gmail)</td>
+<td width="45%" class="p-gmail" style="background-color:#d01010;height:28px;">&nbsp;</td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>F40</b> [class~=x_p-olc] (green = Outlook.com)</td>
+<td width="45%" class="p-olc" style="background-color:#d01010;height:28px;">&nbsp;</td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>F41</b> [data-ogsb] (green = Outlook.com dark)</td>
+<td width="45%" class="p-ogsb" style="background-color:#d01010;height:28px;">&nbsp;</td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>F42</b> mso conditional (green = Word engine)</td>
+<td width="45%" style="background-color:#d01010;padding:0;"><!--[if mso]><table role="presentation" width="100%"><tr><td bgcolor="#10a010" style="background-color:#10a010;height:28px;">&nbsp;</td></tr></table><![endif]--></td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>F43</b> !mso conditional (green = not Word)</td>
+<td width="45%" style="background-color:#d01010;padding:0;"><!--[if !mso]><!--><div style="background-color:#10a010;height:28px;font-size:0;line-height:0;">&nbsp;</div><!--<![endif]--></td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>F44</b> :root / html selector</td>
+<td width="45%" class="p-root" style="background-color:#d01010;height:28px;">&nbsp;</td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>F45</b> border-radius 14px (corners visible?)</td>
+<td width="45%" style="background-color:#ffffff;padding:2px;"><div style="background-color:#10a010;border-radius:14px;height:24px;font-size:0;line-height:0;">&nbsp;</div></td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>F46</b> box-shadow (dark halo = yes)</td>
+<td width="45%" style="background-color:#ffffff;padding:6px 10px;"><div style="background-color:#10a010;box-shadow:0 0 0 5px #000000;height:16px;font-size:0;line-height:0;">&nbsp;</div></td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>H01</b> inline display:none hides red</td>
+<td width="45%" style="background-color:#10a010;padding:0;"><div style="display:none;background-color:#d01010;height:28px;">&nbsp;</div></td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>H02</b> max-height:0;overflow:hidden hides red</td>
+<td width="45%" style="background-color:#10a010;padding:0;height:28px;"><div style="max-height:0;overflow:hidden;background-color:#d01010;height:28px;">&nbsp;</div></td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>H03</b> mso-hide:all hides red (Word only)</td>
+<td width="45%" style="background-color:#10a010;padding:0;height:28px;"><div style="mso-hide:all;background-color:#d01010;height:28px;">&nbsp;</div></td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>H04</b> visibility:hidden hides red</td>
+<td width="45%" style="background-color:#10a010;padding:0;"><div style="visibility:hidden;background-color:#d01010;height:28px;">&nbsp;</div></td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>H05</b> opacity:0 hides red</td>
+<td width="45%" style="background-color:#10a010;padding:0;"><div style="opacity:0;background-color:#d01010;height:28px;">&nbsp;</div></td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>H06</b> hidden attribute hides red</td>
+<td width="45%" style="background-color:#10a010;padding:0;height:28px;"><div hidden style="background-color:#d01010;height:28px;">&nbsp;</div></td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>H07</b> width:0;height:0;overflow:hidden hides red</td>
+<td width="45%" style="background-color:#10a010;padding:0;height:28px;"><div style="width:0;height:0;overflow:hidden;background-color:#d01010;">&nbsp;&nbsp;&nbsp;&nbsp;</div></td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>H08</b> &lt;style> .x{display:none} BEFORE any scheme query</td>
+<td width="45%" class="p2-hide-wrap"><div class="p2-hide" style="background-color:#d01010;height:28px;">&nbsp;</div></td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>L01</b> flex-grow fills (half red = no)</td>
+<td width="45%"  style="background-color:#d01010;padding:0;height:28px;"><div style="display:flex;"><div style="flex-grow:1;width:50%;background-color:#10a010;height:28px;">&nbsp;</div></div></td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>L02</b> float left+right halves</td>
+<td width="45%"  style="background-color:#d01010;padding:0;height:28px;"><div style="overflow:hidden;height:28px;"><div style="float:left;width:50%;height:28px;background-color:#10a010;"></div><div style="float:right;width:50%;height:28px;background-color:#10a010;"></div></div></td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>L03</b> position:absolute; inset 0</td>
+<td width="45%"  style="background-color:#d01010;padding:0;height:28px;"><div style="position:relative;height:28px;"><div style="position:absolute;top:0;left:0;right:0;bottom:0;background-color:#10a010;"></div></div></td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>L04</b> min-width:100% on a 50% div</td>
+<td width="45%"  style="background-color:#d01010;padding:0;height:28px;"><div style="width:50%;min-width:100%;height:28px;background-color:#10a010;"></div></td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>L05</b> calc() width</td>
+<td width="45%"  style="background-color:#d01010;padding:0;height:28px;"><div style="width:50%;width:calc(100% - 0px);height:28px;background-color:#10a010;"></div></td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>L06</b> max-width:50% on a 100% div (half red = yes!)</td>
+<td width="45%"  style="background-color:#d01010;padding:0;height:28px;"><div style="width:100%;max-width:50%;height:28px;background-color:#10a010;"></div></td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>L07</b> display:inline-block width 50% x2</td>
+<td width="45%"  style="background-color:#d01010;padding:0;font-size:0;height:28px;"><div style="display:inline-block;width:50%;height:28px;background-color:#10a010;"></div><div style="display:inline-block;width:50%;height:28px;background-color:#10a010;"></div></td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>L08</b> nested table width=100% bgcolor</td>
+<td width="45%"  style="background-color:#d01010;padding:0;height:28px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td bgcolor="#10a010" height="28" style="background-color:#10a010;height:28px;">&nbsp;</td></tr></table></td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>L09</b> @media (max-width:600px): green on narrow</td>
+<td width="45%" class="p2-narrow" style="background-color:#d01010;height:28px;">&nbsp;</td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>L10</b> @media (min-width:601px): green on wide</td>
+<td width="45%" class="p2-wide" style="background-color:#d01010;height:28px;">&nbsp;</td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>S01</b> #id selector</td>
+<td width="45%" id="p2id" style="background-color:#d01010;height:28px;">&nbsp;</td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>S02</b> descendant .a .b</td>
+<td width="45%" class="p2-a" style="padding:0;"><div class="p2-b" style="background-color:#d01010;height:28px;">&nbsp;</div></td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>S03</b> child .a > .b</td>
+<td width="45%" class="p2-ca" style="padding:0;"><div class="p2-cb" style="background-color:#d01010;height:28px;">&nbsp;</div></td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>S04</b> adjacent .a + .b</td>
+<td width="45%" style="padding:0;"><span class="p2-sa"></span><div class="p2-sb" style="background-color:#d01010;height:28px;">&nbsp;</div></td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>S05</b> :first-child</td>
+<td width="45%" style="padding:0;"><div class="p2-fc" style="background-color:#d01010;height:28px;">&nbsp;</div></td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>S06</b> :nth-child(1)</td>
+<td width="45%" style="padding:0;"><div class="p2-nth" style="background-color:#d01010;height:28px;">&nbsp;</div></td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>S07</b> ::before content block</td>
+<td width="45%" class="p2-before" style="background-color:#d01010;padding:0;">&nbsp;</td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>S08</b> element.class (td.p2-el)</td>
+<td width="45%" class="p2-el" style="background-color:#d01010;height:28px;">&nbsp;</td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>S09</b> UPPER-case class (.P2-UP)</td>
+<td width="45%" class="P2-UP" style="background-color:#d01010;height:28px;">&nbsp;</td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>S10</b> rule without !important vs inline red</td>
+<td width="45%" class="p2-noimp" style="background-color:#d01010;height:28px;">&nbsp;</td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>T01</b> currentColor border</td>
+<td width="45%"  style="background-color:#d01010;padding:0;height:28px;"><div style="color:#10a010;border-top:28px solid currentColor;font-size:0;line-height:0;">&nbsp;</div></td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>T02</b> background-color:transparent over green</td>
+<td width="45%" style="background-color:#10a010;padding:0;"><div style="background-color:#d01010;background-color:transparent;height:28px;">&nbsp;</div></td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>T03</b> color:inherit (text blocks)</td>
+<td width="45%" style="background-color:#ffffff;font-size:22px;font-weight:bold;color:#10a010;"><span style="color:#d01010;color:inherit;">████████</span></td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>T04</b> &lt;font color> attribute (text blocks)</td>
+<td width="45%" style="background-color:#ffffff;font-size:22px;font-weight:bold;"><font color="#10a010">████████</font></td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>T05</b> rgba() background alpha 1</td>
+<td width="45%"  style="background-color:#d01010;background-color:rgba(16,160,16,1);height:28px;">&nbsp;</td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>T06</b> rgba() alpha 0.5 over green (green/olive = yes)</td>
+<td width="45%" style="background-color:#10a010;padding:0;"><div style="background-color:rgba(16,160,16,0.5);height:28px;">&nbsp;</div></td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>I01</b> &lt;img> data: SVG</td>
+<td width="45%"  style="background-color:#d01010;padding:0;height:28px;"><img src="data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2210%22 height=%2210%22><rect width=%2210%22 height=%2210%22 fill=%22%2310a010%22/></svg>" width="100%" height="28" alt="" style="display:block;width:100%;height:28px;"></td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>I02</b> &lt;img> data: PNG base64</td>
+<td width="45%"  style="background-color:#d01010;padding:0;height:28px;"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGMQWMAAAAFOAKmbjF8dAAAAAElFTkSuQmCC" width="100%" height="28" alt="" style="display:block;width:100%;height:28px;"></td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td width="14" bgcolor="#0000ff" style="width:14px;background-color:#0000ff;font-size:0;line-height:0;">&nbsp;</td>
+<td width="52%" style="width:52%;padding:4px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:16px;color:#111111;background-color:#ffffff;"><b>I03</b> inline &lt;svg></td>
+<td width="45%"  style="background-color:#d01010;padding:0;height:28px;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="28" style="display:block;"><rect width="100%" height="28" fill="#10a010"/></svg></td></tr>
+<tr><td colspan="3" height="6" style="height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
+</table>
+</td></tr></table>
+</body>
+</html>

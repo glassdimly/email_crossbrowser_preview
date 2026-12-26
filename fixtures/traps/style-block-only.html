@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="supported-color-schemes" content="light dark"><title>Trap: styles only in a style block</title>
+<style>
+.wrap{max-width:520px;margin:0 auto;padding:24px;background:#fff8e7;font-family:Georgia,serif}
+.title{font-size:30px;color:#7a1f1f;margin:0 0 10px}
+.btn{display:inline-block;padding:12px 22px;background:#7a1f1f;color:#ffffff;text-decoration:none;border-radius:6px}
+</style></head>
+<body style="margin:0;">
+<div class="wrap"><p class="title">Styled only by class</p>
+<p>Every style here lives in a style block. The Gmail app with a non-Gmail account (IMAP) removes style blocks, so this becomes unstyled black text and a plain link.</p>
+<a class="btn" href="https://example.com">Styled button</a></div>
+</body></html>
