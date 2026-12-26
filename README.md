@@ -16,6 +16,10 @@ Start at [AGENTS.md](AGENTS.md):
 - [docs/tactics.md](docs/tactics.md): every client behaviour seen, with the
   date and the evidence. The simulator is built from this list.
 
+![Simulated clients in the Easy SES Newsletter admin: one screenshot per simulated client, light and dark; the ones outlined in red have hard-to-read text](docs/images/email-previews.png)
+
+*The simulated clients, as shown on a Drupal mailing's Client previews page. Red outlines mark shots where text became hard to read.*
+
 ## Why
 
 A browser cannot show you what Outlook (Word's renderer), the Gmail apps
