@@ -82,12 +82,29 @@ Chromium: `CHROMIUM_PATH`, else `/usr/bin/chromium`. The store defaults to
 | Probe emails used to learn clients | `scripts/probes.ts`, `fixtures/probes/` |
 | Small emails that break in known ways | `fixtures/traps/` |
 
-## Used from Drupal
+## Using it from another app (optional)
 
-The Drupal module Easy SES Newsletter (drupal.org/project/easy_ses_newsletter)
-runs this tool optionally: a mailing's **Client previews** page starts
-`add`, `capture --provider local` and `simulate` in the background and shows
-the screenshots. Only the free providers run from the site. Keep the CLI's
-`add`/`capture`/`simulate` arguments and the store layout
-(`emails/<id>/captures/<provider>/manifest.json`, `findings.json`) stable,
-or that integration breaks.
+The tool doesn't depend on any CMS or framework. Anything that can write an
+HTML file and run a command can drive it: a build script, a CI job, a
+newsletter system in any language. The pattern:
+
+1. Render the email for a sample reader to a file (placeholder links, no
+   real recipient data).
+2. Run `add <file> --subject …`, then `capture <id> --provider local`
+   and/or `simulate <id>`. Simulate takes about a minute, so run it in the
+   background if a web request starts it.
+3. Read the results from the store:
+   `emails/<id>/captures/<provider>/manifest.json` (shots) and
+   `captures/simulated/findings.json` (verdicts). The id is the first 12
+   hex characters of sha256(subject + "\0" + html), so the host can compute
+   it without parsing output.
+
+Keep the `add`/`capture`/`simulate` arguments and that store layout stable:
+integrations depend on them.
+
+**Only if you are working in Drupal:** the Easy SES Newsletter module
+(drupal.org/project/easy_ses_newsletter) is one such integration. A
+mailing's **Client previews** page runs the free providers in the
+background and shows the screenshots; it is configured in `settings.php`
+(`$settings['easy_ses_newsletter']['crossbrowser_preview']`). Skip this
+paragraph otherwise.

@@ -4,11 +4,10 @@ Review HTML emails across email clients before they go out: real-client
 screenshots from preview services, free local browser-engine captures, and a
 gallery to compare them side by side, in light and dark mode.
 
-Runs locally. Nothing is hosted.
+What is new about this module is that I've attempted to document what I've learned sending ships what we learned sending real
+newsletters, written for people and for AI coding agents. I've taken all the cross-browser issues I encountered and attempted to simulate them, that way, with no subscription to a cross-browser service, you can fix the majority of your own edge cases. You can see this repo as a set of best practices, with tests and guardrails. Bear in mind, all of this is highly experimental, and your mileage may vary. That's why there are integrations with real cross-browser testing libraries. This library is a collection of learnings rather than hard rules. And, if you find a bug, or an undocumented cross-browser issue, please contribute back. 
 
-**Fixes, not just screenshots.** The repo ships what we learned sending real
-newsletters, written for people and for AI coding agents (start at
-[AGENTS.md](AGENTS.md)):
+Start at [AGENTS.md](AGENTS.md):
 
 - [docs/client-fixes.md](docs/client-fixes.md): what Gmail, Outlook (Word,
   .com, Mac), Yahoo and Apple Mail did to our HTML, and what worked.
@@ -29,14 +28,14 @@ for review. Every shot is labelled with how far it can be trusted:
 | --- | --- |
 | **real client** | Captured in the actual client (a preview service, or screenshots you imported) |
 | **browser engine** | Same engine as some clients (WebKit ≈ Apple Mail, Gecko ≈ Thunderbird) but none of their processing |
-| **simulated** | Our own imitation (the `simulated` provider, EXPERIMENTAL). Never a substitute for a real-client shot |
+| **simulated** | Our own imitation (the `simulated` provider, EXPERIMENTAL). Never fully-reliable substitute for a real-client shot |
 
 ## Providers
 
 | Provider | Status | Cost | Notes |
 | --- | --- | --- | --- |
 | `local` | stable | free | Playwright: Chromium (plus WebKit and Firefox if you installed them), desktop 1024px and mobile 390px, light and dark. Never downloads browsers; falls back to `/usr/bin/chromium` (`CHROMIUM_PATH`). |
-| `mailgun-inspect` | **WIP** | 1 preview per client; first month free (1,000 previews), then $99/mo + $0.15/preview | Formerly Email on Acid. 100+ real clients. Written from the API reference; response shapes are undocumented, so the first run's raw JSON is saved in the manifest notes. Cancel the trial before day 30. |
+| `mailgun-inspect` | **WIP** | 1 preview per client; first month free (1,000 previews), then $99/mo + $0.15/preview | Formerly Email on Acid. 100+ real clients. Written from the API reference; response shapes are undocumented, so the first run's raw JSON is saved in the manifest notes.  |
 | `migma` | **WIP** | 2 credits per run, any number of devices; free plan has 5 credits/month | 10 default devices incl. Outlook 2016, Gmail iOS/Android, Samsung. Docs and spec disagree on shapes and device IDs; same raw-JSON safeguard. Dark mode undocumented. |
 | `simulated` | **EXPERIMENTAL (beta)** | free | Chromium with the client *tactics* we have seen applied, plus a text-contrast report. For agents' inner loop only. See below. |
 | `import` | stable | — | Screenshots you downloaded by hand (EmailQA free tier, a Testi@ pass). File name = client name; `dark` or `_dm` in the name marks a dark-mode shot. |
@@ -71,8 +70,6 @@ The store defaults to `./.email-review` (`--store` or `EMAIL_REVIEW_STORE`).
 An email's id is a hash of subject + HTML, so re-adding an unchanged email
 reuses its screenshots instead of paying again.
 
-From another machine: `ssh -L 4477:localhost:4477 <host>`, then open
-`http://localhost:4477`.
 
 ## Use from Drupal
 
@@ -168,5 +165,4 @@ Add a provider by implementing `Provider` in `src/types.ts`
 ## Status
 
 0.1.0. The local, import and gallery parts are tested. The simulated provider is experimental
-(calibrated 2026-11-14 on four emails; see the calibration record in docs/tactics.md). The Mailgun Inspect and
-Migma adapters are unproven until they run against a real key.
+(calibrated 2026-11-14 on four emails; see the calibration record in docs/tactics.md).
